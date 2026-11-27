@@ -112,7 +112,7 @@
                     <tr><th>Attachment</th>
                         <td>
                             @if($fund->attachment)
-                                <a href="{{ asset('storage/' . $fund->attachment) }}" target="_blank" class="btn btn-sm btn-outline-info">
+                                <a href="{{ route('media.download', ['fund', $fund->id, basename($fund->attachment), 'inline' => 1], false) }}" target="_blank" class="btn btn-sm btn-outline-info">
                                     <i class="icon-base ti tabler-download me-1"></i>View Proof
                                 </a>
                             @else
@@ -152,7 +152,7 @@
                                 <td>
                                     {{ $alloc->notes ?? '—' }}
                                     @if($alloc->attachment)
-                                        <a href="{{ asset('storage/' . $alloc->attachment) }}" target="_blank" class="d-block small text-primary"><i class="icon-base ti tabler-download me-1"></i>Proof</a>
+                                        <a href="{{ route('media.download', ['allocation', $alloc->id, basename($alloc->attachment), 'inline' => 1], false) }}" target="_blank" class="d-block small text-primary"><i class="icon-base ti tabler-download me-1"></i>Proof</a>
                                     @endif
                                 </td>
                                 <td>

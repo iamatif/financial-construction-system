@@ -74,7 +74,7 @@
                         <div class="col-md-8">
                             <label class="form-label" for="attachment">Attachment</label>
                             @if($bill->attachment)
-                                <div class="mb-2"><a href="{{ asset('storage/' . $bill->attachment) }}" target="_blank" class="text-primary"><i class="icon-base ti tabler-paperclip me-1"></i>Current attachment</a></div>
+                                <div class="mb-2"><a href="{{ route('media.download', ['bill', $bill->id, basename($bill->attachment), 'inline' => 1], false) }}" target="_blank" class="text-primary"><i class="icon-base ti tabler-paperclip me-1"></i>Current attachment</a></div>
                             @endif
                             <input type="file" class="form-control @error('attachment') is-invalid @enderror" id="attachment" name="attachment" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" />
                             @error('attachment')<div class="invalid-feedback">{{ $message }}</div>@enderror

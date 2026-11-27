@@ -82,7 +82,7 @@
                             @if($payment->payment_proof)
                                 <div class="col-12">
                                     <label class="text-muted small d-block mb-1">Payment Proof</label>
-                                    <a href="{{ asset('storage/' . $payment->payment_proof) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <a href="{{ route('media.download', ['payment', $payment->id, basename($payment->payment_proof), 'inline' => 1], false) }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                         <i class="icon-base ti tabler-paperclip me-1"></i>View Proof
                                     </a>
                                 </div>

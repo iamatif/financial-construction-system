@@ -71,7 +71,7 @@
                             <label class="form-label" for="attachment">Attachment (Proof)</label>
                             <input type="file" class="form-control @error('attachment') is-invalid @enderror" id="attachment" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf" />
                             @if($fund->attachment)
-                                <div class="form-text">Current: <a href="{{ asset('storage/' . $fund->attachment) }}" target="_blank">{{ basename($fund->attachment) }}</a></div>
+                                <div class="form-text">Current: <a href="{{ route('media.download', ['fund', $fund->id, basename($fund->attachment), 'inline' => 1], false) }}" target="_blank">{{ basename($fund->attachment) }}</a></div>
                             @endif
                             @error('attachment')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>

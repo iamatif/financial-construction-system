@@ -84,7 +84,7 @@
                             @if($bill->attachment)
                                 <div class="col-12">
                                     <label class="text-muted small d-block mb-1">Attachment</label>
-                                    <a href="{{ asset('storage/' . $bill->attachment) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <a href="{{ route('media.download', ['bill', $bill->id, basename($bill->attachment), 'inline' => 1], false) }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                         <i class="icon-base ti tabler-paperclip me-1"></i>View Attachment
                                     </a>
                                 </div>

@@ -38,7 +38,7 @@
                     <div class="col-md-6">
                         <div class="text-muted small">Receipt</div>
                         @if($otherExpense->attachment)
-                            <a href="{{ Storage::url($otherExpense->attachment) }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="icon-base ti tabler-photo me-1"></i>View Receipt</a>
+                            <a href="{{ route('media.download', ['expense', $otherExpense->id, basename($otherExpense->attachment), 'inline' => 1], false) }}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="icon-base ti tabler-photo me-1"></i>View Receipt</a>
                         @else
                             <h6 class="mb-0 text-muted">No receipt</h6>
                         @endif

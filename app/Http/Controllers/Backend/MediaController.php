@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Models\bill;
 use App\Models\CompanyFund;
+use App\Models\FundAllocation;
 use App\Models\other_expense;
 use App\Models\payment;
 use Illuminate\Http\Request;
@@ -16,6 +17,15 @@ use Illuminate\Support\Str;
  */
 class MediaController
 {
+    private const PREVIEW_TYPES = [
+        'jpg' => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'gif' => 'image/gif',
+        'webp' => 'image/webp',
+        'bmp' => 'image/bmp',
+    ];
+
     public function index(Request $request)
     {
         $type = $request->get('type', 'all');   // all | payment | bill | expense | fund
@@ -63,17 +73,18 @@ class MediaController
     public function download(Request $request, $source, $modelId, $file)
     {
         $map = [
-            'payment' => [payment::class, 'payment_proof', 'payments.show'],
-            'bill'    => [bill::class, 'attachment', 'bills.show'],
-            'expense' => [other_expense::class, 'attachment', 'other_expenses.show'],
-            'fund'    => [CompanyFund::class, 'attachment', 'company_funds.show'],
+            'payment' => [payment::class, 'payment_proof'],
+            'bill' => [bill::class, 'attachment'],
+            'expense' => [other_expense::class, 'attachment'],
+            'fund' => [CompanyFund::class, 'attachment'],
+            'allocation' => [FundAllocation::class, 'attachment'],
         ];
 
         if (! isset($map[$source])) {
             abort(404);
         }
 
-        [$modelClass, $field, ] = $map[$source];
+        [$modelClass, $field] = $map[$source];
         $record = $modelClass::withTrashed()->find($modelId);
 
         if (! $record || ! $record->{$field}) {
@@ -84,11 +95,19 @@ class MediaController
             abort(404);
         }
 
-        if (! Storage::disk('public')->exists($record->{$field})) {
+        $path = $record->{$field};
+        $disk = Storage::disk('public');
+        if (! $disk->exists($path)) {
             abort(404);
         }
 
-        return Storage::disk('public')->download($record->{$field});
+        $headers = ['Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff'];
+        $previewType = self::PREVIEW_TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))] ?? null;
+        if ($request->boolean('inline') && $previewType !== null) {
+            return $disk->response($path, null, $headers + ['Content-Type' => $previewType]);
+        }
+
+        return $disk->download($path, null, $headers);
     }
 
     /**
@@ -126,18 +145,20 @@ class MediaController
                 'fund'    => 'company_funds.show',
             };
 
+            $download = route('media.download', [$type, $record->id, basename($path)], false);
+
             return (object) [
                 'type'       => $type,
                 'model_id'   => $record->id,
                 'title'      => $title,
                 'filename'   => basename($path),
                 'path'       => $path,
-                'url'        => $exists ? Storage::disk('public')->url($path) : null,
-                'download'   => route('media.download', [$type, $record->id, basename($path)]),
+                'url'        => $exists ? $download . '?inline=1' : null,
+                'download'   => $download,
                 'record_url' => $route ? (route($route, $record->id)) : null,
                 'date'       => $record->created_at ?? now(),
                 'size'       => $exists ? $disk->size($path) : 0,
-                'is_image'   => $exists && in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), ['jpg','jpeg','png','gif','webp','bmp','svg']),
+                'is_image'   => $exists && isset(self::PREVIEW_TYPES[strtolower(pathinfo($path, PATHINFO_EXTENSION))]),
                 'exists'     => $exists,
             ];
         })->filter();
