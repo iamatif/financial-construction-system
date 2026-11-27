@@ -34,11 +34,7 @@
             <div class="card-body">
                 <div class="d-flex align-items-center mb-4">
                     <div class="avatar avatar-xl me-3">
-                        @if(Auth::user()->image)
-                            <img src="{{ asset(Auth::user()->image) }}" alt="Profile" class="rounded-circle" width="80" height="80" style="object-fit: cover;" />
-                        @else
-                            <img src="{{ asset('assets/backend/assets/img/avatars/1.png') }}" alt="Profile" class="rounded-circle" width="80" height="80" style="object-fit: cover;" />
-                        @endif
+                        <img src="{{ Auth::user()->profilePhotoUrl() }}" alt="Profile" class="rounded-circle" width="80" height="80" style="object-fit: cover;" />
                     </div>
                     <div>
                         <h5 class="mb-0">{{ Auth::user()->name }}</h5>

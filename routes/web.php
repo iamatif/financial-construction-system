@@ -56,6 +56,7 @@ Route::middleware(['auth', 'twofactor', 'session.timeout'])->group(function () {
 
     // Profile
     Route::get('/admin/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/admin/profile/photo', [ProfileController::class, 'photo'])->name('profile.photo');
     Route::post('/admin/profile/update', [ProfileController::class, 'updateProfile'])->name('profile.update');
 
     // Work Categories

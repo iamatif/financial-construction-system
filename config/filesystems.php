@@ -28,6 +28,8 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    'profile_photo_disk' => env('FINANCE_ATTACHMENTS_DRIVER', 'local') === 's3' ? 'public' : 'local',
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
