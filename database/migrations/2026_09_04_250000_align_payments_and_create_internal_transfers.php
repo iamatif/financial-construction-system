@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -13,12 +12,8 @@ return new class extends Migration
         // and amount widened to decimal(15,2) per spec.
         Schema::table('payments', function (Blueprint $table) {
             $table->dropForeign('payments_bill_id_foreign');
-        });
-
-        DB::statement('ALTER TABLE payments MODIFY bill_id BIGINT UNSIGNED NULL');
-        DB::statement('ALTER TABLE payments MODIFY amount DECIMAL(15,2) NOT NULL');
-
-        Schema::table('payments', function (Blueprint $table) {
+            $table->unsignedBigInteger('bill_id')->nullable()->change();
+            $table->decimal('amount', 15, 2)->change();
             $table->foreign('bill_id')->references('id')->on('bills')->nullOnDelete();
         });
 
@@ -40,10 +35,8 @@ return new class extends Migration
 
         Schema::table('payments', function (Blueprint $table) {
             $table->dropForeign('payments_bill_id_foreign');
-        });
-        DB::statement('ALTER TABLE payments MODIFY amount DECIMAL(10,2) NOT NULL');
-        DB::statement('ALTER TABLE payments MODIFY bill_id BIGINT UNSIGNED NOT NULL');
-        Schema::table('payments', function (Blueprint $table) {
+            $table->decimal('amount', 10, 2)->change();
+            $table->unsignedBigInteger('bill_id')->change();
             $table->foreign('bill_id')->references('id')->on('bills');
         });
     }

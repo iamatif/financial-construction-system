@@ -2,11 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\site;
+use App\Models\Site;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<site>
+ * @extends Factory<Site>
  */
 class SiteFactory extends Factory
 {

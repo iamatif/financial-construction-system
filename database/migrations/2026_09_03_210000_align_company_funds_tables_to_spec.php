@@ -56,12 +56,7 @@ return new class extends Migration
 
     private function dropForeignKeyIfExists($table, $name, Blueprint $blueprint): void
     {
-        $fks = \Illuminate\Support\Facades\DB::select(
-            'SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? LIMIT 1',
-            [$table, $name]
-        );
-
-        if (!empty($fks)) {
+        if (in_array($name, array_column(Schema::getForeignKeys($table), 'name'), true)) {
             $blueprint->dropForeign($name);
         }
     }

@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Backend;
 use App\Models\activity_log;
 use App\Models\Party;
 use App\Models\Site;
-use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -90,17 +89,24 @@ class DashboardController
             ->toArray();
 
         // Monthly bill & payment trend (last 6 months)
-        $months = collect(range(5, 0))->map(fn ($i) => now()->subMonths($i)->format('Y-m'));
+        $currentMonth = now()->toImmutable()->startOfMonth();
+        $months = collect(range(5, 0))->map(fn ($i) => $currentMonth->subMonths($i));
 
-        $monthlyBills = $months->map(function ($m) {
-            return (float) DB::table('bills')->whereNull('deleted_at')->whereRaw("DATE_FORMAT(bill_date, '%Y-%m') = ?", [$m])->sum('total_amount');
+        $monthlyBills = $months->map(function ($month) {
+            return (float) DB::table('bills')->whereNull('deleted_at')
+                ->where('bill_date', '>=', $month->toDateString())
+                ->where('bill_date', '<', $month->addMonth()->toDateString())
+                ->sum('total_amount');
         })->toArray();
 
-        $monthlyPaid = $months->map(function ($m) {
-            return (float) DB::table('payments')->whereNull('deleted_at')->whereRaw("DATE_FORMAT(payment_date, '%Y-%m') = ?", [$m])->sum('amount');
+        $monthlyPaid = $months->map(function ($month) {
+            return (float) DB::table('payments')->whereNull('deleted_at')
+                ->where('payment_date', '>=', $month->toDateString())
+                ->where('payment_date', '<', $month->addMonth()->toDateString())
+                ->sum('amount');
         })->toArray();
 
-        $monthLabels = $months->map(fn ($m) => Carbon::createFromFormat('Y-m', $m)->format('M y'))->toArray();
+        $monthLabels = $months->map(fn ($month) => $month->format('M y'))->toArray();
 
         return compact('stats', 'fundByType', 'accountSplit', 'billsByCategory', 'monthLabels', 'monthlyBills', 'monthlyPaid');
     }

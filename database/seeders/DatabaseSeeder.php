@@ -13,7 +13,7 @@ use App\Models\machinery_log;
 use App\Models\other_expense;
 use App\Models\Party;
 use App\Models\payment;
-use App\Models\site;
+use App\Models\Site;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // 3. Sites
-        $siteA = site::create([
+        $siteA = Site::create([
             'name' => 'Gulberg Commercial Plaza',
             'locations' => 'Gulberg III, Lahore',
             'total_budget' => 5000000.00,
@@ -77,7 +77,7 @@ class DatabaseSeeder extends Seeder
             'notes' => 'Primary commercial project - 5 floors',
         ]);
 
-        $siteB = site::create([
+        $siteB = Site::create([
             'name' => 'DHA Phase 6 Villa',
             'locations' => 'DHA Phase 6, Lahore',
             'total_budget' => 3000000.00,
@@ -86,7 +86,7 @@ class DatabaseSeeder extends Seeder
             'notes' => 'Residential villa project - 2 kanal',
         ]);
 
-        $siteC = site::create([
+        $siteC = Site::create([
             'name' => 'Bahria Town Apartments',
             'locations' => 'Bahria Town, Rawalpindi',
             'total_budget' => 8000000.00,
@@ -95,7 +95,7 @@ class DatabaseSeeder extends Seeder
             'notes' => '10-storey apartment block',
         ]);
 
-        $siteD = site::create([
+        $siteD = Site::create([
             'name' => 'Johar Town Office Complex',
             'locations' => 'Johar Town, Lahore',
             'total_budget' => 4500000.00,
