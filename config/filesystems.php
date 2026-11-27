@@ -52,6 +52,12 @@ return [
         ],
 
         'public' => env('FINANCE_ATTACHMENTS_DRIVER', 'local') === 's3' ? array_replace($s3Disk, [
+            'key' => env('FINANCE_ATTACHMENTS_ACCESS_KEY_ID', $s3Disk['key']),
+            'secret' => env('FINANCE_ATTACHMENTS_SECRET_ACCESS_KEY', $s3Disk['secret']),
+            'region' => env('FINANCE_ATTACHMENTS_REGION', $s3Disk['region']),
+            'bucket' => env('FINANCE_ATTACHMENTS_BUCKET', $s3Disk['bucket']),
+            'endpoint' => env('FINANCE_ATTACHMENTS_ENDPOINT', $s3Disk['endpoint']),
+            'use_path_style_endpoint' => env('FINANCE_ATTACHMENTS_USE_PATH_STYLE_ENDPOINT', $s3Disk['use_path_style_endpoint']),
             'visibility' => 'private',
             'request_checksum_calculation' => 'when_required',
             'response_checksum_validation' => 'when_required',
